@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una domanda per Chiara 👑</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f5ff, #fff8f1);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 550px;
+      background: white;
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h1 {
+      color: #7057a8;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    button {
+      border: none;
+      border-radius: 15px;
+      padding: 14px 22px;
+      margin: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .primary {
+      background: #8066bd;
+      color: white;
+    }
+
+    .secondary {
+      background: #eee9f8;
+      color: #554477;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .option {
+      display: block;
+      width: 90%;
+      max-width: 350px;
+      margin: 12px auto;
+    }
+
+    input {
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      margin: 10px;
+    }
+
+    .emoji {
+      font-size: 55px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div id="welcome">
+      <div class="emoji">👑</div>
+
+      <h1>Ciao Grande Capo!</h1>
+
+      <p>
+        Sei stata convocata per una questione
+        di <b>estrema importanza</b>.
+      </p>
+
+      <p>
+        Prima di procedere, assicurati di essere pronta. 👀
+      </p>
+
+      <button class="primary" onclick="showQuestion()">
+        Inizia →
+      </button>
+    </div>
+
+
+    <div id="question" class="hidden">
+
+      <div class="emoji">🤔</div>
+
+      <h1>Domanda importante</h1>
+
+      <p>
+        Grande Capo, abbiamo una domanda per te:
+      </p>
+
+      <h2>Ti va di uscire con me?</h2>
+
+      <button class="primary" onclick="yesAnswer()">
+        Ovviamente 😎
+      </button>
+
+      <button class="secondary" onclick="thinkAnswer()">
+        Ci devo pensare 🤔
+      </button>
+
+    </div>
+
+
+    <div id="yes" class="hidden">
+
+      <div class="emoji">🎉</div>
+
+      <h1>Perfetto!</h1>
+
+      <p>
+        La Grande Capo ha approvato la proposta. 👑
+      </p>
+
+      <p>
+        Ora dobbiamo solo decidere <b>quando</b>.
+      </p>
+
+      <h2>Quando sei disponibile?</h2>
+
+      <input type="date" id="date">
+
+      <br>
+
+      <button class="primary" onclick="chooseActivity()">
+        Continua →
+      </button>
+
+    </div>
+
+
+    <div id="think" class="hidden">
+
+      <div class="emoji">👀</div>
+
+      <h1>Va bene...</h1>
+
+      <p>
+        Prenditi pure tutto il tempo necessario,
+        Grande Capo.
+      </p>
+
+      <p>
+        Però sappi che questa proposta
+        rimane valida. 😌
+      </p>
+
+      <button class="primary" onclick="showQuestion()">
+        Riprova 😂
+      </button>
+
+    </div>
+
+
+    <div id="activity" class="hidden">
+
+      <div class="emoji">🎯</div>
+
+      <h1>Ultima decisione!</h1>
+
+      <p>
+        Ora scegli cosa ti piacerebbe fare.
+      </p>
+
+      <button class="secondary option" onclick="finish('🍕 Mangiare qualcosa')">
+        🍕 Mangiare qualcosa
+      </button>
+
+      <button class="secondary option" onclick="finish('🎬 Andare al cinema')">
+        🎬 Cinema
+      </button>
+
+      <button class="secondary option" onclick="finish('🚶 Fare una passeggiata')">
+        🚶 Passeggiata + chiacchiere
+      </button>
+
+      <button class="secondary option" onclick="finish('✨ Una sorpresa')">
+        ✨ Sorpresa
+      </button>
+
+    </div>
+
+
+    <div id="final" class="hidden">
+
+      <div class="emoji">🥳</div>
+
+      <h1>APPUNTAMENTO APPROVATO!</h1>
+
+      <p id="result"></p>
+
+      <p>
+        Grazie per aver compilato il modulo
+        ufficiale della Grande Capo. 👑
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function hideAll() {
+      document.getElementById("welcome").classList.add("hidden");
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById("yes").classList.add("hidden");
+      document.getElementById("think").classList.add("hidden");
+      document.getElementById("activity").classList.add("hidden");
+      document.getElementById("final").classList.add("hidden");
+    }
+
+    function showQuestion() {
+      hideAll();
+      document.getElementById("question").classList.remove("hidden");
+    }
+
+    function yesAnswer() {
+      hideAll();
+      document.getElementById("yes").classList.remove("hidden");
+    }
+
+    function thinkAnswer() {
+      hideAll();
+      document.getElementById("think").classList.remove("hidden");
+    }
+
+    function chooseActivity() {
+      const date = document.getElementById("date").value;
+
+      if (!date) {
+        alert("Grande Capo, devi prima scegliere una data! 👑");
+        return;
+      }
+
+      hideAll();
+      document.getElementById("activity").classList.remove("hidden");
+    }
+
+    function finish(activity) {
+      const date = document.getElementById("date").value;
+
+      const formattedDate =
+        new Date(date + "T00:00:00").toLocaleDateString("it-IT");
+
+      hideAll();
+
+      document.getElementById("final").classList.remove("hidden");
+
+      document.getElementById("result").innerHTML =
+        "📅 Data: <b>" + formattedDate + "</b><br><br>" +
+        "🎯 Attività: <b>" + activity + "</b>";
+    }
+
+  </script>
+
+</body>
+</html>
